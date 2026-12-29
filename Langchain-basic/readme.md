@@ -12,3 +12,6 @@ uv add python-dotenv black isort
 uv pip freeze > requirements.txt
 
 uv add langchain-ollama
+
+https://aws.smith.langchain.com/
+
