@@ -9,6 +9,9 @@ from langchain_openai import ChatOpenAI
 from langchain_tavily import TavilySearch
 from langchain_ollama import ChatOllama
 
+from typing import List
+from pydantic import BaseModel,Field
+
 
 load_dotenv()
 
@@ -26,13 +29,23 @@ load_dotenv()
 #     # Implement your web search logic here
 #     return tavily.search(query=query)
 
+
+class Source(BaseModel):
+    """Scema for a source of information."""
+    url: str = Field(description="The URL of the source")
+
+class AgentResponse(BaseModel):
+    """Schema for the agent's response."""
+    answer: str = Field(description="The answer to the user's query")
+    sources: List[Source] = Field(default_factory=list, description="List of sources used to generate the answer")
+
 llm = ChatOllama(
         model="llama3.2",
         temperature=0.7
 )
 # tools = [search]
 tools = [TavilySearch()]
-agent = create_agent(model=llm, tools=tools)
+agent = create_agent(model=llm, tools=tools, response_format=AgentResponse)
 
 
 def main():
