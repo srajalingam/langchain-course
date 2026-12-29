@@ -1,0 +1,1 @@
+uv add langchain langchain-openai tavily-python python-dotenv black isort
