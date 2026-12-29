@@ -1,13 +1,17 @@
-from dotenv import load_dotenv
-from langchain_ollama import ChatOllama
 
-load_dotenv()
+from dotenv import load_dotenv
+
 from langchain.agents import create_agent
 from langchain.tools import tool
 from langchain_core.messages import HumanMessage
 from langchain_openai import ChatOpenAI
+from tavily import TavilyClient
+from langchain_ollama import ChatOllama
 
 
+load_dotenv()
+
+tavily = TavilyClient()
 @tool
 def search(query: str) -> str:
     """
@@ -19,7 +23,7 @@ def search(query: str) -> str:
     """
     print(f"Searching for: {query}")
     # Implement your web search logic here
-    return "Tokyo weather is 25°C, sunny with a chance of rain in the evening."
+    return tavily.search(query=query)
 
 llm = ChatOllama(
         model="llama3.2",
